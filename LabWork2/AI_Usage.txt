@@ -1,4 +1,10 @@
 Zakaria SOUALAH MOHAMMED prompts:
 - Explain the gradient filter in image/signal processing
+- So is this unidirectional or in two directions?
+- Help me find the difference between the outputs of the gradient filter and the Sobel filter
+- Are gaussian filters outputs also gaussian, eplain in details
+- What is the relation between edge detections and these filters
+- Compare between the different filters and the outputs they produce and their type
+- Does the used image/input have an effect on the filters used?
 
 Julie DORNAT prompts:
