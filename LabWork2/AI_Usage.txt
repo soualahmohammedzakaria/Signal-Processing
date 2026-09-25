@@ -6,5 +6,8 @@ Zakaria SOUALAH MOHAMMED prompts:
 - What is the relation between edge detections and these filters
 - Compare between the different filters and the outputs they produce and their type
 - Does the used image/input have an effect on the filters used?
+- Explain what is a frequency response and give all the mathematical formulas needed for coding it.
+- How can we know that our implementation is always stable?
+- How to know if a LINEAR SYSTEMS INVARIANT IN TIME is stable
 
 Julie DORNAT prompts:
