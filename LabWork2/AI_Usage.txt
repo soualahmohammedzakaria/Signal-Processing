@@ -1,0 +1,4 @@
+Zakaria SOUALAH MOHAMMED prompts:
+- Explain the gradient filter in image/signal processing
+
+Julie DORNAT prompts:
