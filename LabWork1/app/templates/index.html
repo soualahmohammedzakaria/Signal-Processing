@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Lab Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="eyebrow">M2 AI · Signal Processing</div>
+    <h1>Signal Lab <em>Studio</em></h1>
+    <p>Explore guitar harmonics and image resizing through the Fourier lens.</p>
+  </header>
+
+  <main>
+    <section class="notice"><strong>Run locally with Python.</strong> You must have Python installed with Flask, NumPy, SciPy, Matplotlib, and Pillow. Install everything with <code>python -m pip install -r requirements.txt</code>.</section>
+
+    <nav class="tabs" aria-label="Lab sections">
+      <button class="tab active" data-target="sound-panel">01 · Guitar tuner</button>
+      <button class="tab" data-target="image-panel">02 · Image lab</button>
+    </nav>
+
+    <section id="sound-panel" class="panel active-panel">
+      <div class="section-heading"><div><span class="kicker">Audio analysis</span><h2>Find the note inside the waveform.</h2></div><span class="badge">FFT / REAL SIGNAL</span></div>
+      <form id="audio-form" class="upload-box">
+        <label class="dropzone"><input type="file" name="audio" accept="audio/wav,.wav" required><span class="drop-title">Drop a guitar recording here</span><span class="drop-subtitle">WAV files · analysis stays on this computer</span></label>
+        <button class="primary" type="submit">Analyze recording <span>↗</span></button>
+      </form>
+      <div id="audio-status" class="status"></div>
+      <div id="audio-results" class="results hidden"></div>
+    </section>
+
+    <section id="image-panel" class="panel">
+      <div class="section-heading"><div><span class="kicker">Image analysis</span><h2>Resize, filter, and see the spectrum.</h2></div><span class="badge">2D FOURIER</span></div>
+      <form id="image-form" class="upload-box">
+        <label class="dropzone"><input type="file" name="image" accept="image/*" required><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, or another browser-readable image</span></label>
+        <div class="controls"><label>Operation<select name="operation"><option value="spectrum">Show spectrum</option><option value="subsample">Spatial subsampling</option><option value="reduce">Fourier reduction</option><option value="enlarge">Fourier enlargement</option></select></label><label>Factor<input name="factor" type="number" min="2" max="12" value="2"></label></div>
+        <button class="primary" type="submit">Process image <span>↗</span></button>
+      </form>
+      <div id="image-status" class="status"></div>
+      <div id="image-results" class="results hidden"></div>
+    </section>
+  </main>
+  <footer>Lab Work 1 · Fourier analysis · Local Python application</footer>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab, .panel').forEach((item) => item.classList.remove('active', 'active-panel'));
+      tab.classList.add('active'); $('#' + tab.dataset.target).classList.add('active-panel');
+    }));
+    async function submitForm(form, endpoint, status, results, renderer) {
+      status.textContent = 'Computing…'; results.classList.add('hidden');
+      try { const response = await fetch(endpoint, { method: 'POST', body: new FormData(form) }); const data = await response.json(); if (!response.ok) throw new Error(data.error); results.innerHTML = renderer(data); results.classList.remove('hidden'); status.textContent = 'Analysis complete'; }
+      catch (error) { status.textContent = error.message; }
+    }
+    $('#audio-form').addEventListener('submit', (event) => { event.preventDefault(); submitForm(event.target, '/api/audio', $('#audio-status'), $('#audio-results'), (data) => `<div class="metric-grid"><div class="metric accent"><span>Detected note</span><strong>${data.note}</strong></div><div class="metric"><span>Fundamental</span><strong>${data.fundamental_frequency} Hz</strong></div><div class="metric"><span>Accuracy</span><strong>${data.accuracy_cents} cents</strong></div><div class="metric"><span>Dominant peak</span><strong>${data.dominant_peak} Hz</strong></div></div><div class="details">${data.filename} · ${data.sample_rate} Hz · ${data.duration}s · harmonic ${data.harmonic}</div><img class="plot" src="data:image/png;base64,${data.plot}" alt="Time and frequency domain plots">`); });
+    $('#image-form').addEventListener('submit', (event) => { event.preventDefault(); submitForm(event.target, '/api/image', $('#image-status'), $('#image-results'), (data) => `${data.plot ? `<img class="plot" src="data:image/png;base64,${data.plot}" alt="Original and processed image">` : ''}<img class="plot spectrum" src="data:image/png;base64,${data.spectrum}" alt="Fourier magnitude spectrum"><div class="details">${data.filename}${data.shape ? ` · output shape ${data.shape.join(' × ')}` : ''}</div>`); });
+  </script>
+</body>
+</html>

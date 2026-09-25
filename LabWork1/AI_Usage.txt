@@ -1,0 +1,9 @@
+Zakaria SOUALAH MOHAMMED prompts:
+- Explain how can we use cents to verify the accuracy of teh detection.
+- what should we put on the y axis for shifted and real fft, and should we find the same values? peak values?
+- Where is the peak with the highest power/energy PowerSpectrum(s) = {|s[k]|^2 } in this image
+- Take the app I made for the lab work and make its interface better. Work on the html file only, do not modify the logic, notebooks or anything else.
+
+Julie DORNAT prompts:
+- "C'est quoi une analyse spectral d'une image? Je ne vois pas comment je peux appliquer la transformée de fourier sur des pixels."
+- "En fait ce qui me dérange, c'est que l'image ne dépend pas du temps comme les signaux audio et la transformée de Fourier telle que décrite dans le cours prend un signal dépendant du temps." 

@@ -1,3 +1,0 @@
-Prompts:
-- "C'est quoi une analyse spectral d'une image? Je ne vois pas comment je peux appliquer la transformée de fourier sur des pixels."
-- "En fait ce qui me dérange, c'est que l'image ne dépend pas du temps comme les signaux audio et la transformée de Fourier telle que décrite dans le cours prend un signal dépendant du temps." 
