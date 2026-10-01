@@ -11,3 +11,6 @@ Zakaria SOUALAH MOHAMMED prompts:
 - How to know if a LINEAR SYSTEMS INVARIANT IN TIME is stable
 
 Julie DORNAT prompts:
+- Explain me what is the frequency response. According to the poly, it is indicated that it is possible to compute the frequency response with the inversed fourier transform.
+- Does FIR filter extend the sound?
+- Should FIR filter modify the duration of the signal?
