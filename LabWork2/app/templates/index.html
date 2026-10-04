@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2 Signal Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="eyebrow">M2 AI · Signal Processing</div>
+    <h1>Delay &amp; <em>Filter</em> Studio</h1>
+    <p>Hear recursive echoes and inspect the image filters behind Lab Work 2.</p>
+  </header>
+  <main>
+    <nav class="tabs" aria-label="Lab sections">
+      <button class="tab active" data-target="audio-panel">01 · Delay effects</button>
+      <button class="tab" data-target="image-panel">02 · Image filters</button>
+    </nav>
+    <section id="audio-panel" class="panel active-panel">
+      <div class="section-heading"><div><span class="kicker">Audio filtering</span><h2>Compare one echo with feedback.</h2></div><span class="badge">IIR / FIR</span></div>
+      <form id="audio-form" class="upload-box">
+        <label class="dropzone"><input type="file" name="audio" accept="audio/wav,.wav" required><span class="drop-title">Drop a WAV recording here</span><span class="drop-subtitle">The processed result stays on this computer</span></label>
+        <div class="controls"><label>Model<select id="audio-mode" name="mode"><option value="iir">IIR feedback delay</option><option value="fir">FIR single echo</option></select></label><label>Delay (ms)<input name="delay_ms" type="number" min="1" max="2000" value="250"></label><label>Alpha<input name="alpha" type="number" min="0" step="0.05" value="1"></label><label id="beta-control">Beta<input name="beta" type="number" min="0" max="0.99" step="0.05" value="0.5"></label></div>
+        <button class="primary" type="submit">Apply delay <span>↗</span></button>
+      </form>
+      <div id="audio-status" class="status"></div><div id="audio-results" class="results hidden"></div>
+    </section>
+    <section id="image-panel" class="panel">
+      <div class="section-heading"><div><span class="kicker">Image filtering</span><h2>Find edges or soften detail.</h2></div><span class="badge">2D CONVOLUTION</span></div>
+      <form id="image-form" class="upload-box">
+        <label class="dropzone"><input type="file" name="image" accept="image/*" required><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, and browser-readable images</span></label>
+        <div class="controls"><label>Filter<select id="image-operation" name="operation"><option value="gradient">Gradient magnitude</option><option value="sobel">Sobel magnitude</option><option value="average">Averaging blur</option><option value="gaussian">Gaussian blur</option></select></label><label id="size-control">Window<input name="size" type="number" min="3" max="15" step="2" value="3"></label><label id="sigma-control">Sigma<input name="sigma" type="number" min="0.1" max="10" step="0.1" value="2"></label></div>
+        <button class="primary" type="submit">Filter image <span>↗</span></button>
+      </form>
+      <div id="image-status" class="status"></div><div id="image-results" class="results hidden"></div>
+    </section>
+  </main>
+  <footer>Lab Work 2 · Delay effects and image filtering</footer>
+  <script>
+    const $ = (selector) => document.querySelector(selector);
+    document.querySelectorAll('.tab').forEach((tab) => tab.addEventListener('click', () => {
+      document.querySelectorAll('.tab, .panel').forEach((item) => item.classList.remove('active', 'active-panel'));
+      tab.classList.add('active'); $('#' + tab.dataset.target).classList.add('active-panel');
+    }));
+    function updateAudioControls() { $('#beta-control').hidden = $('#audio-mode').value === 'fir'; }
+    $('#audio-mode').addEventListener('change', updateAudioControls);
+    updateAudioControls();
+    function updateImageControls() {
+      const operation = $('#image-operation').value;
+      $('#size-control').hidden = operation !== 'average';
+      $('#sigma-control').hidden = operation !== 'gaussian';
+    }
+    $('#image-operation').addEventListener('change', updateImageControls);
+    updateImageControls();
+    async function submitForm(form, endpoint, status, results, renderer) {
+      status.textContent = 'Computing…'; results.classList.add('hidden');
+      try { const response = await fetch(endpoint, { method: 'POST', body: new FormData(form) }); const data = await response.json(); if (!response.ok) throw new Error(data.error); results.innerHTML = renderer(data); results.classList.remove('hidden'); status.textContent = 'Analysis complete'; }
+      catch (error) { status.textContent = error.message; }
+    }
+    $('#audio-form').addEventListener('submit', (event) => { event.preventDefault(); submitForm(event.target, '/api/audio', $('#audio-status'), $('#audio-results'), (data) => `<div class="metric-grid"><div class="metric accent"><span>Model</span><strong>${data.mode.toUpperCase()}</strong></div><div class="metric"><span>Delay</span><strong>${data.delay_ms} ms</strong></div><div class="metric"><span>Sample rate</span><strong>${data.sample_rate} Hz</strong></div><div class="metric"><span>Stability</span><strong>${data.stable ? 'Stable' : 'Unstable'}</strong></div></div><div class="details">${data.filename} · ${data.duration}s · alpha ${data.alpha} · beta ${data.beta}</div><audio class="audio" controls src="data:audio/wav;base64,${data.audio}"></audio><img class="plot" src="data:image/png;base64,${data.plot}" alt="Input and filtered signal plots">`); });
+    $('#image-form').addEventListener('submit', (event) => { event.preventDefault(); submitForm(event.target, '/api/image', $('#image-status'), $('#image-results'), (data) => `<img class="plot" src="data:image/png;base64,${data.plot}" alt="Original and filtered image"><div class="details">${data.filename} · output shape ${data.shape.join(' × ')}</div>`); });
+  </script>
+</body>
+</html>
