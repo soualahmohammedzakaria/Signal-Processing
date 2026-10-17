@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 4 · STFT Denoising Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="masthead">
+    <div class="eyebrow">M2 AI · Signal Processing · Lab Work 4</div>
+    <h1>STFT <em>Denoising</em> Studio</h1>
+    <p>Mix the clean music with a controlled noise level, then compare hard thresholding with spectral subtraction.</p>
+  </header>
+  <main>
+    <section class="panel active-panel">
+      <div class="section-heading"><div><span class="kicker">Interactive experiment</span><h2>Remove noise in the time-frequency plane.</h2></div><span class="badge">STFT / ISTFT</span></div>
+      <form id="denoise-form" class="upload-box">
+        <label class="music-upload">
+          <span>Clean music (WAV)</span>
+          <input name="music" type="file" accept="audio/wav,.wav">
+          <small>Optional: leave empty to use the bundled music.wav</small>
+        </label>
+        <div class="controls">
+          <label>Noise<select name="noise"><option value="noise1">Noise 1</option><option value="noise2">Noise 2</option><option value="noise3">Noise 3</option></select></label>
+          <label>Method<select name="method"><option value="hard">Hard thresholding</option><option value="spectral">Spectral subtraction</option></select></label>
+          <label>Input SNR (dB)<input name="isnr" type="number" min="-10" max="40" step="1" value="10"></label>
+          <label>Lambda<input name="lambda" type="number" min="0" max="100" step="0.1" value="3"></label>
+          <label>Window<select name="nperseg"><option value="512">512 (32 ms)</option><option value="1024" selected>1024 (64 ms)</option><option value="2048">2048 (128 ms)</option><option value="4096">4096 (256 ms)</option></select></label>
+          <label>Overlap<select name="overlap"><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="0.875">87.5%</option></select></label>
+        </div>
+        <button class="primary" type="submit">Denoise music <span>↗</span></button>
+      </form>
+      <div id="status" class="status"></div>
+      <div id="results" class="results hidden"></div>
+    </section>
+  </main>
+  <footer>Lab Work 4 · Denoising in the STFT domain</footer>
+  <script>
+    const form = document.querySelector('#denoise-form');
+    const status = document.querySelector('#status');
+    const results = document.querySelector('#results');
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = 'Computing STFT, estimating noise spectrum, and reconstructing…';
+      results.classList.add('hidden');
+      try {
+        const response = await fetch('/api/denoise', { method: 'POST', body: new FormData(form) });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Denoising failed.');
+        results.innerHTML = `
+          <div class="metric-grid">
+            <div class="metric accent"><span>Output SNR</span><strong>${data.output_osnr} dB</strong></div>
+            <div class="metric"><span>Input SNR</span><strong>${data.input_osnr} dB</strong></div>
+            <div class="metric"><span>Improvement</span><strong>${data.gain_db} dB</strong></div>
+            <div class="metric"><span>Coefficients kept</span><strong>${data.kept_percent}%</strong></div>
+          </div>
+          <div class="details">${data.music} · ${data.noise} · ${data.method} · measured iSNR ${data.isnr} dB · lambda ${data.lambda_value} · ${data.sample_rate} Hz · ${data.duration}s</div>
+          <audio class="audio" controls src="data:audio/wav;base64,${data.audio}"></audio>
+          <img class="plot" src="data:image/png;base64,${data.plot}" alt="Waveform, spectrum, and noisy and denoised spectrograms">
+        `;
+        results.classList.remove('hidden');
+        status.textContent = 'Analysis complete.';
+      } catch (error) {
+        status.textContent = error.message;
+      }
+    });
+  </script>
+</body>
+</html>

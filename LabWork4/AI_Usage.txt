@@ -1,0 +1,11 @@
+- Why cant we just use the normal Fourier transform for music signals? I dont really get what the STFT adds compared to it.
+- Can you explain the tradeoff between time and frequency resolution in STFT? Like why does a longer window give better frequency precision but worse time precision?
+- How does the overlap between STFT windows affect the reconstruction? Is having more overlap always better?
+- Why do different types of noise affect the music differently even when they have the same SNR? Shouldnt the noise level be the same?
+- What's the difference between iSNR and oSNR exactly? And how do we know if the denoising actually improved something?
+- Whats the main difference between hard thresholding and spectral subtraction? Why does spectral subtraction sometimes give better results?
+- Why does increasing lambda remove more noise but also start removing parts of the music? How do we find a good balance?
+- In spectral subtraction, why do we need to estimate the noise spectrum for each frequency instead of just subtracting a fixed amount everywhere?
+- When looking at the denoised spectrograms, some parts of the music seem weaker even tho most of the noise is gone. Is this normal? And what can we understand from the error spectrograms?
+- Why can the beginnings of notes get affected during denoising? Does it have something to do with the window size or the time-frequency tradeoff?
+- If we estimate the noise spectrum from the noisy music instead of a seperate noise recording, how does that affect the results? And why does the best threshold change depending on the noise type?
