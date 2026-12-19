@@ -29,7 +29,7 @@
       <header class="masthead">
         <div class="eyebrow">Lab Work 1 · Fourier analysis</div>
         <h1>Strings &amp; <em>Spectra</em></h1>
-        <p>Explore guitar harmonics and image resizing through the Fourier lens.</p>
+        <p>Find the note of a guitar string from its harmonics, then resize an image by cutting or padding its spectrum.</p>
       </header>
       <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab1-tuner">01 · Guitar tuner</a><a class="tab" href="#lab1-image">02 · Image resizing</a></nav>
       <section class="panel" data-panel="lab1-tuner" hidden>
@@ -66,7 +66,7 @@
       <header class="masthead">
         <div class="eyebrow">Lab Work 2 · Delay and filters</div>
         <h1>Delay &amp; <em>Filter</em></h1>
-        <p>Hear recursive echoes and inspect the classical image filters.</p>
+        <p>Add one echo or a recursive feedback to a sound, then find the edges of an image or smooth it with the classical filters.</p>
       </header>
       <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab2-delay">01 · Delay effects</a><a class="tab" href="#lab2-image">02 · Image filters</a></nav>
       <section class="panel" data-panel="lab2-delay" hidden>
@@ -108,7 +108,7 @@
       <header class="masthead">
         <div class="eyebrow">Lab Work 3 · Noise and Wiener</div>
         <h1>Noise &amp; <em>Wiener</em></h1>
-        <p>Read the colour of a noise on its spectrum, then remove a white noise with the local Wiener filter.</p>
+        <p>Read the colour of a noise on its spectrum, then remove a white noise from a sound or an image with the local Wiener filter.</p>
       </header>
       <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab3-psd">01 · Noise spectrum</a><a class="tab" href="#lab3-wiener">02 · Wiener filter</a></nav>
       <section class="panel" data-panel="lab3-psd" hidden>
@@ -151,7 +151,7 @@
       </header>
       <section class="panel" data-panel="lab4-stft" hidden>
         <div class="section-heading"><div><span class="kicker">Time-frequency plane</span><h2>Remove noise in the time-frequency plane.</h2></div><span class="badge">STFT / ISTFT</span></div>
-        <p class="hint">Each coefficient is compared with λ times the noise level at its frequency. Hard thresholding keeps it or sets it to zero, spectral subtraction attenuates it. A value of λ around 2.5 is a good start for the first one, 1.5 for the second one.</p>
+        <p class="hint">Each coefficient is compared with λ times the noise level at its frequency. Hard thresholding keeps it or sets it to zero (try λ = 2.5), spectral subtraction attenuates it (try λ = 1.5).</p>
         <form class="upload-box" data-task="stftDenoise" data-accept="audio">
           <label class="dropzone"><input type="file" accept="audio/*,.wav"><span class="drop-title">Drop a recording here</span><span class="drop-subtitle">WAV, or another format that your browser can read · or use one of the samples below</span></label>
           <div class="controls">
@@ -174,11 +174,11 @@
       <header class="masthead">
         <div class="eyebrow">Lab Work 5 · Wavelet denoising</div>
         <h1>Wavelet <em>Denoising</em></h1>
-        <p>Threshold the wavelet coefficients of a noisy image, with or without cycle spinning.</p>
+        <p>Add noise to an image and threshold its wavelet coefficients, with or without cycle spinning to reduce the artifacts.</p>
       </header>
       <section class="panel" data-panel="lab5-wavelet" hidden>
         <div class="section-heading"><div><span class="kicker">Image denoising</span><h2>Keep the few large coefficients.</h2></div><span class="badge">2D DWT</span></div>
-        <p class="hint">The noise level is estimated on the finest diagonal details, and the threshold is <i>T</i> = <i>k</i> σ. Cycle spinning averages the result over shifted copies of the image, which removes most of the artifacts.</p>
+        <p class="hint">The noise level is estimated on the finest diagonal details, and the threshold is <i>T</i> = <i>k</i> σ. Cycle spinning averages the result over shifted copies of the image, which reduces the artifacts.</p>
         <form class="upload-box" data-task="waveletDenoise" data-accept="image">
           <label class="dropzone"><input type="file" accept="image/*"><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, or another browser-readable image · or use one of the samples below</span></label>
           <div class="controls">
@@ -206,9 +206,9 @@
       <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab6-inpainting">01 · Inpainting</a><a class="tab" href="#lab6-sensing">02 · Compressed sensing</a></nav>
       <section class="panel" data-panel="lab6-inpainting" hidden>
         <div class="section-heading"><div><span class="kicker">Missing samples</span><h2>Guess what was not observed.</h2></div><span class="badge">ISTA / FISTA</span></div>
-        <p class="hint">Some samples are removed at random and noise is added. The sparse method looks for a few coefficients that explain the observed samples, for several values of λ, and the best one is shown (it is chosen with the clean signal). The image is cropped to 256 × 256 and the sound to 4 s.</p>
+        <p class="hint">Some samples are removed at random and noise is added. The sparse method explains the observed samples with a few coefficients, and the best λ is chosen with the clean signal.</p>
         <form class="upload-box" data-task="inpainting" data-accept="both">
-          <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below</span></label>
+          <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below · images are cropped to 256 × 256 and sounds to 4 s</span></label>
           <div class="controls">
             <label>Sample<select name="source"><option value="lilas.jpg">Lilas</option><option value="music.wav">Music</option><option value="paris_saclay.jpg">Paris-Saclay</option><option value="dog.jpg">Dog</option></select></label>
             <label>Observed share p<input name="p" type="number" min="0.05" max="0.95" step="0.05" value="0.5" required></label>
@@ -224,7 +224,7 @@
       </section>
       <section class="panel" data-panel="lab6-sensing" hidden>
         <div class="section-heading"><div><span class="kicker">Random measurements</span><h2>Measure less, rebuild more.</h2></div><span class="badge">y = A x + b</span></div>
-        <p class="hint">Each measurement is a random combination of the <i>N</i> = 4096 unknowns: a 64 × 64 image, or 0.26 s of sound. With <i>M</i> &lt; <i>N</i> measurements the system has infinitely many solutions, so we compare the one of minimum norm with the sparse one.</p>
+        <p class="hint">Each measurement is a random combination of the <i>N</i> = 4096 unknowns (64 × 64 image or 0.26 s of sound). When <i>M</i> &lt; <i>N</i> many solutions exist: we compare the minimum norm and sparse ones.</p>
         <form class="upload-box" data-task="compressedSensing" data-accept="both">
           <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below</span></label>
           <div class="controls">
@@ -240,6 +240,6 @@
       </section>
     </article>
   </main>
-  <footer>M2 AI · Signal Processing · your files stay in your browser</footer>
+  <footer>M2 AI · Signal Processing</footer>
 </body>
 </html>
