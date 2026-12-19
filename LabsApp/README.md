@@ -13,13 +13,11 @@ One app for the six lab works. The apps of the Labs 1, 2 and 4 needed Python, th
 
 ## Run it locally
 
-The page has to be served, opening `index.html` directly does not work:
-
 ```powershell
-python -m http.server 8000
+python serve.py
 ```
 
-Then open http://localhost:8000.
+It opens the app in the browser, keep the window open while you use it. Opening `index.html` directly does not work, the browser blocks the scripts and the data.
 
 ## Deployment
 

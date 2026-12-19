@@ -42,7 +42,8 @@ h1 { font-size: clamp(2.7rem, 7.5vw, 5.6rem); line-height: .92; letter-spacing: 
 h1 em { color: var(--teal); font-style: normal; }
 h2 { font-size: clamp(1.6rem, 3vw, 2.5rem); line-height: 1.02; margin: 8px 0 0; letter-spacing: -.03em; }
 .masthead p { color: var(--muted); font-size: 1.08rem; line-height: 1.5; max-width: 560px; margin: 0; }
-.notice { background: var(--ink); color: #f8f5ec; padding: 15px 18px; }
+.notice { margin-top: 24px; background: var(--ink); color: #f8f5ec; padding: 15px 18px; }
+.notice code { color: #f4b49f; }
 
 .tabs { display: flex; gap: 8px; padding: 0 28px; }
 .tab { color: var(--muted); font: 500 13px var(--mono); padding: 14px 16px; text-decoration: none; border-bottom: 2px solid transparent; }
