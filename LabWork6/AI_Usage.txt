@@ -1,0 +1,7 @@
+- I want you to make the notebook for the lab work number 6 (attached). Make sure to take into consideration the following:
+  * Make it have the same style as the past lab works' notebooks. Make it look human made and not look AI generated.
+  * Put this prompt in the prompts txt file.
+  * Do two notebooks one for part 1 and the other for part 2.
+  * Do what is needed, and add a new experiment/thing/point of view only if it is important.
+  * Make sure to do the code, run it, observe results, then fill the discussion cells.
+  * The professor said to use the following resources: https://www.numerical-tours.com/python/inverse_5_inpainting_sparsity/, https://www.mkowalski.universite-paris-saclay.fr/doc/cours/M2_ATSI/M2_ATSI_TP_Gabor_html/gabor_denoising.html.

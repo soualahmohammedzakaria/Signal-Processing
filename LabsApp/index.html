@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Labs Studio</title>
+  <meta name="description" content="The six lab works of the M2 AI Signal Processing course, to try in the browser.">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <a class="brand" href="#lab1">Signal Labs <em>Studio</em></a>
+    <nav class="lab-nav" aria-label="Lab works">
+      <a href="#lab1"><span>Lab 1</span>Fourier analysis</a>
+      <a href="#lab2"><span>Lab 2</span>Delay and filters</a>
+      <a href="#lab3"><span>Lab 3</span>Noise and Wiener</a>
+      <a href="#lab4"><span>Lab 4</span>STFT denoising</a>
+      <a href="#lab5"><span>Lab 5</span>Wavelet denoising</a>
+      <a href="#lab6"><span>Lab 6</span>Inverse problems</a>
+    </nav>
+  </div>
+  <noscript><p class="notice">The computations run in your browser, so JavaScript is needed.</p></noscript>
+  <main>
+    <article class="lab" data-lab="lab1" data-title="Lab 1" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 1 · Fourier analysis</div>
+        <h1>Strings &amp; <em>Spectra</em></h1>
+        <p>Explore guitar harmonics and image resizing through the Fourier lens.</p>
+      </header>
+      <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab1-tuner">01 · Guitar tuner</a><a class="tab" href="#lab1-image">02 · Image resizing</a></nav>
+      <section class="panel" data-panel="lab1-tuner" hidden>
+        <div class="section-heading"><div><span class="kicker">Audio analysis</span><h2>Find the note inside the waveform.</h2></div><span class="badge">FFT / REAL SIGNAL</span></div>
+        <p class="hint">The tuner looks for the strongest peak of the spectrum near each open string. The dominant peak can be a harmonic, so the fundamental is searched around each reference frequency.</p>
+        <form class="upload-box" data-task="guitarTuner" data-accept="audio">
+          <label class="dropzone"><input type="file" accept="audio/*,.wav"><span class="drop-title">Drop a recording here</span><span class="drop-subtitle">WAV, or another format that your browser can read · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="string_1.wav">String 1</option><option value="string_2.wav">String 2</option><option value="string_3.wav">String 3</option></select></label>
+          </div>
+          <button class="primary" type="submit">Analyze recording <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+      <section class="panel" data-panel="lab1-image" hidden>
+        <div class="section-heading"><div><span class="kicker">Image analysis</span><h2>Resize an image, see its spectrum.</h2></div><span class="badge">2D FOURIER</span></div>
+        <p class="hint">Keeping one pixel out of <i>n</i> folds the high frequencies (aliasing). Cutting the spectrum before the reduction avoids it, and padding it with zeros gives the sinc interpolation.</p>
+        <form class="upload-box" data-task="resizeImage" data-accept="image">
+          <label class="dropzone"><input type="file" accept="image/*"><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, or another browser-readable image · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="lilas.jpg">Lilas</option><option value="paris_saclay.jpg">Paris-Saclay</option><option value="dog.jpg">Dog</option></select></label>
+            <label>Operation<select name="operation"><option value="spectrum">Show spectrum</option><option value="subsample" selected>Spatial subsampling</option><option value="reduce">Fourier reduction</option><option value="enlarge">Fourier enlargement</option><option value="linear">Linear enlargement</option></select></label>
+            <label data-when="operation:subsample,reduce,enlarge,linear">Factor<input name="factor" type="number" min="2" max="12" step="1" value="4" required></label>
+          </div>
+          <button class="primary" type="submit">Process image <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+
+    <article class="lab" data-lab="lab2" data-title="Lab 2" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 2 · Delay and filters</div>
+        <h1>Delay &amp; <em>Filter</em></h1>
+        <p>Hear recursive echoes and inspect the classical image filters.</p>
+      </header>
+      <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab2-delay">01 · Delay effects</a><a class="tab" href="#lab2-image">02 · Image filters</a></nav>
+      <section class="panel" data-panel="lab2-delay" hidden>
+        <div class="section-heading"><div><span class="kicker">Audio filtering</span><h2>Compare one echo with feedback.</h2></div><span class="badge">IIR / FIR</span></div>
+        <p class="hint">The FIR filter <i>s</i>[<i>t</i>] = <i>e</i>[<i>t</i>] + α <i>e</i>[<i>t</i> − <i>D</i>] gives one echo. With the feedback, <i>s</i>[<i>t</i>] = α <i>e</i>[<i>t</i>] + β <i>s</i>[<i>t</i> − <i>D</i>], the echoes repeat forever, and the filter is unstable as soon as β ≥ 1.</p>
+        <form class="upload-box" data-task="delayEffect" data-accept="audio">
+          <label class="dropzone"><input type="file" accept="audio/*,.wav"><span class="drop-title">Drop a recording here</span><span class="drop-subtitle">WAV, or another format that your browser can read · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="bonjour.wav">Bonjour (speech)</option><option value="string_1.wav">String 1</option><option value="string_2.wav">String 2</option><option value="string_3.wav">String 3</option></select></label>
+            <label>Model<select name="mode"><option value="iir">IIR feedback delay</option><option value="fir">FIR single echo</option></select></label>
+            <label>Delay (ms)<input name="delay" type="number" min="1" max="2000" step="1" value="250" required></label>
+            <label>Alpha<input name="alpha" type="number" min="0.05" max="5" step="0.05" value="0.7" required></label>
+            <label data-when="mode:iir">Beta<input name="beta" type="number" min="0" max="1.1" step="0.05" value="0.6" required></label>
+          </div>
+          <button class="primary" type="submit">Apply delay <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+      <section class="panel" data-panel="lab2-image" hidden>
+        <div class="section-heading"><div><span class="kicker">Image filtering</span><h2>Find edges or soften detail.</h2></div><span class="badge">2D CONVOLUTION</span></div>
+        <p class="hint">The gradient and Sobel filters keep the high frequencies (the edges), the averaging and Gaussian filters keep the low ones. Compare the spectra below the images.</p>
+        <form class="upload-box" data-task="filterImage" data-accept="image">
+          <label class="dropzone"><input type="file" accept="image/*"><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, or another browser-readable image · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="paris_saclay.jpg">Paris-Saclay</option><option value="lilas.jpg">Lilas</option><option value="dog.jpg">Dog</option></select></label>
+            <label>Filter<select name="operation"><option value="gradient">Gradient magnitude</option><option value="sobel" selected>Sobel magnitude</option><option value="average">Averaging blur</option><option value="gaussian">Gaussian blur</option></select></label>
+            <label data-when="operation:average">Window<input name="size" type="number" min="3" max="31" step="2" value="5" required></label>
+            <label data-when="operation:gaussian">Sigma<input name="sigma" type="number" min="0.1" max="10" step="0.1" value="2" required></label>
+          </div>
+          <button class="primary" type="submit">Filter image <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+
+    <article class="lab" data-lab="lab3" data-title="Lab 3" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 3 · Noise and Wiener</div>
+        <h1>Noise &amp; <em>Wiener</em></h1>
+        <p>Read the colour of a noise on its spectrum, then remove a white noise with the local Wiener filter.</p>
+      </header>
+      <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab3-psd">01 · Noise spectrum</a><a class="tab" href="#lab3-wiener">02 · Wiener filter</a></nav>
+      <section class="panel" data-panel="lab3-psd" hidden>
+        <div class="section-heading"><div><span class="kicker">Spectrum density</span><h2>What colour is this noise?</h2></div><span class="badge">PERIODOGRAM / WELCH</span></div>
+        <p class="hint">The PSD of a coloured noise decreases like 1/ν<sup>α</sup>: α = 0 for a white noise, 1 for a pink one, 2 for a red one. When the slopes of the low and high bands are different, the noise is a mixture.</p>
+        <form class="upload-box" data-task="noiseSpectrum" data-accept="audio">
+          <label class="dropzone"><input type="file" accept="audio/*,.wav"><span class="drop-title">Drop a recording here</span><span class="drop-subtitle">WAV, or another format that your browser can read · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="noise1.wav">Noise 1</option><option value="noise2.wav">Noise 2</option><option value="noise3.wav">Noise 3</option></select></label>
+            <label>Welch segment<select name="nperseg" data-number><option value="256">256</option><option value="512">512</option><option value="1024">1024</option><option value="2048">2048</option><option value="4096" selected>4096</option><option value="8192">8192</option></select></label>
+          </div>
+          <button class="primary" type="submit">Estimate spectrum <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+      <section class="panel" data-panel="lab3-wiener" hidden>
+        <div class="section-heading"><div><span class="kicker">Denoising</span><h2>Smooth the noise, keep the edges.</h2></div><span class="badge">LOCAL WIENER</span></div>
+        <p class="hint">A white Gaussian noise is added to the signal. The filter then compares the local variance with the noise power: flat areas are averaged, and the areas with a lot of detail are kept.</p>
+        <form class="upload-box" data-task="wienerDenoise" data-accept="both">
+          <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="bonjour.wav">Bonjour (speech)</option><option value="lilas.jpg">Lilas</option><option value="paris_saclay.jpg">Paris-Saclay</option></select></label>
+            <label>SNR (dB)<input name="snr" type="number" min="-10" max="40" step="1" value="10" required></label>
+            <label>Window<select name="window"><option value="best">Best one</option><option value="3">3</option><option value="5">5</option><option value="7">7</option><option value="9">9</option><option value="11">11</option><option value="15">15</option><option value="21">21</option><option value="31">31</option><option value="41">41</option><option value="61">61</option></select></label>
+            <label>Noise power<select name="noisePower"><option value="estimated">Estimated</option><option value="known">Known</option></select></label>
+          </div>
+          <button class="primary" type="submit">Denoise signal <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+
+    <article class="lab" data-lab="lab4" data-title="Lab 4" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 4 · STFT denoising</div>
+        <h1>STFT <em>Denoising</em></h1>
+        <p>Mix a clean music with a controlled noise level, then compare hard thresholding with spectral subtraction.</p>
+      </header>
+      <section class="panel" data-panel="lab4-stft" hidden>
+        <div class="section-heading"><div><span class="kicker">Time-frequency plane</span><h2>Remove noise in the time-frequency plane.</h2></div><span class="badge">STFT / ISTFT</span></div>
+        <p class="hint">Each coefficient is compared with λ times the noise level at its frequency. Hard thresholding keeps it or sets it to zero, spectral subtraction attenuates it. A value of λ around 2.5 is a good start for the first one, 1.5 for the second one.</p>
+        <form class="upload-box" data-task="stftDenoise" data-accept="audio">
+          <label class="dropzone"><input type="file" accept="audio/*,.wav"><span class="drop-title">Drop a recording here</span><span class="drop-subtitle">WAV, or another format that your browser can read · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="music.wav">Music</option><option value="bonjour.wav">Bonjour (speech)</option><option value="string_1.wav">String 1</option><option value="string_2.wav">String 2</option><option value="string_3.wav">String 3</option></select></label>
+            <label>Noise<select name="noiseFile"><option value="noise1.wav">Noise 1</option><option value="noise2.wav">Noise 2</option><option value="noise3.wav">Noise 3</option></select></label>
+            <label>Method<select name="method"><option value="hard">Hard thresholding</option><option value="spectral">Spectral subtraction</option></select></label>
+            <label>Input SNR (dB)<input name="isnr" type="number" min="-10" max="40" step="1" value="10" required></label>
+            <label>Lambda<input name="lambda" type="number" min="0" max="100" step="0.1" value="2.5" required></label>
+            <label>Window<select name="nperseg" data-number><option value="256">256</option><option value="512">512</option><option value="1024" selected>1024</option><option value="2048">2048</option><option value="4096">4096</option></select></label>
+            <label>Overlap<select name="overlap" data-number><option value="0.5">50%</option><option value="0.75" selected>75%</option><option value="0.875">87.5%</option></select></label>
+          </div>
+          <button class="primary" type="submit">Denoise music <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+
+    <article class="lab" data-lab="lab5" data-title="Lab 5" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 5 · Wavelet denoising</div>
+        <h1>Wavelet <em>Denoising</em></h1>
+        <p>Threshold the wavelet coefficients of a noisy image, with or without cycle spinning.</p>
+      </header>
+      <section class="panel" data-panel="lab5-wavelet" hidden>
+        <div class="section-heading"><div><span class="kicker">Image denoising</span><h2>Keep the few large coefficients.</h2></div><span class="badge">2D DWT</span></div>
+        <p class="hint">The noise level is estimated on the finest diagonal details, and the threshold is <i>T</i> = <i>k</i> σ. Cycle spinning averages the result over shifted copies of the image, which removes most of the artifacts.</p>
+        <form class="upload-box" data-task="waveletDenoise" data-accept="image">
+          <label class="dropzone"><input type="file" accept="image/*"><span class="drop-title">Drop an image here</span><span class="drop-subtitle">JPG, PNG, or another browser-readable image · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="lilas.jpg">Lilas</option><option value="paris_saclay.jpg">Paris-Saclay</option><option value="dog.jpg">Dog</option></select></label>
+            <label>Input SNR (dB)<input name="isnr" type="number" min="-10" max="40" step="1" value="10" required></label>
+            <label>Wavelet<select name="wavelet"><option value="haar">Haar</option><option value="db2">db2</option><option value="db4">db4</option><option value="db6" selected>db6</option><option value="sym4">sym4</option><option value="coif1">coif1</option><option value="bior2.2">bior2.2</option></select></label>
+            <label>Level J<input name="level" type="number" min="1" max="8" step="1" value="2" required></label>
+            <label>Threshold<select name="mode"><option value="hard">Hard</option><option value="soft">Soft</option></select></label>
+            <label>Factor k<input name="k" type="number" min="0" max="20" step="0.25" value="3" required></label>
+            <label>Cycle spinning<select name="shifts" data-number><option value="1">Off</option><option value="2">4 shifts</option><option value="4" selected>16 shifts</option><option value="8">64 shifts</option></select></label>
+          </div>
+          <button class="primary" type="submit">Denoise image <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+
+    <article class="lab" data-lab="lab6" data-title="Lab 6" hidden>
+      <header class="masthead">
+        <div class="eyebrow">Lab Work 6 · Inverse problems</div>
+        <h1>Inverse <em>Problems</em></h1>
+        <p>Fill the missing samples, or rebuild a signal from fewer measurements than unknowns, with sparsity and FISTA.</p>
+      </header>
+      <nav class="tabs" aria-label="Parts of the lab"><a class="tab" href="#lab6-inpainting">01 · Inpainting</a><a class="tab" href="#lab6-sensing">02 · Compressed sensing</a></nav>
+      <section class="panel" data-panel="lab6-inpainting" hidden>
+        <div class="section-heading"><div><span class="kicker">Missing samples</span><h2>Guess what was not observed.</h2></div><span class="badge">ISTA / FISTA</span></div>
+        <p class="hint">Some samples are removed at random and noise is added. The sparse method looks for a few coefficients that explain the observed samples, for several values of λ, and the best one is shown (it is chosen with the clean signal). The image is cropped to 256 × 256 and the sound to 4 s.</p>
+        <form class="upload-box" data-task="inpainting" data-accept="both">
+          <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="lilas.jpg">Lilas</option><option value="music.wav">Music</option><option value="paris_saclay.jpg">Paris-Saclay</option><option value="dog.jpg">Dog</option></select></label>
+            <label>Observed share p<input name="p" type="number" min="0.05" max="0.95" step="0.05" value="0.5" required></label>
+            <label>Input SNR (dB)<input name="isnr" type="number" min="0" max="60" step="1" value="20" required></label>
+            <label>Rule<select name="rule"><option value="soft">Soft thresholding</option><option value="hard">Hard thresholding</option><option value="wiener">Empirical Wiener</option></select></label>
+            <label data-when="source:image">Wavelets<select name="dictionary"><option value="db4">Orthogonal db4</option><option value="haar">Orthogonal Haar</option><option value="undecimated-db4">Undecimated db4 (slower)</option><option value="undecimated-haar">Undecimated Haar (slower)</option></select></label>
+            <label data-when="source:audio">STFT window<select name="L" data-number><option value="256">256</option><option value="512">512</option><option value="1024" selected>1024</option><option value="2048">2048</option><option value="4096">4096</option></select></label>
+          </div>
+          <button class="primary" type="submit">Reconstruct signal <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+      <section class="panel" data-panel="lab6-sensing" hidden>
+        <div class="section-heading"><div><span class="kicker">Random measurements</span><h2>Measure less, rebuild more.</h2></div><span class="badge">y = A x + b</span></div>
+        <p class="hint">Each measurement is a random combination of the <i>N</i> = 4096 unknowns: a 64 × 64 image, or 0.26 s of sound. With <i>M</i> &lt; <i>N</i> measurements the system has infinitely many solutions, so we compare the one of minimum norm with the sparse one.</p>
+        <form class="upload-box" data-task="compressedSensing" data-accept="both">
+          <label class="dropzone"><input type="file" accept="audio/*,image/*,.wav"><span class="drop-title">Drop a sound or an image here</span><span class="drop-subtitle">WAV, MP3, JPG, PNG… · or use one of the samples below</span></label>
+          <div class="controls">
+            <label>Sample<select name="source"><option value="lilas.jpg">Lilas</option><option value="music.wav">Music</option><option value="paris_saclay.jpg">Paris-Saclay</option><option value="dog.jpg">Dog</option></select></label>
+            <label>M / N<select name="ratio" data-number><option value="0.1">10%</option><option value="0.25">25%</option><option value="0.5" selected>50%</option><option value="0.75">75%</option></select></label>
+            <label>Input SNR (dB)<input name="isnr" type="number" min="0" max="60" step="1" value="20" required></label>
+            <label>Rule<select name="rule"><option value="soft">Soft thresholding</option><option value="hard">Hard thresholding</option><option value="wiener">Empirical Wiener</option></select></label>
+          </div>
+          <button class="primary" type="submit">Reconstruct signal <span>↗</span></button>
+        </form>
+        <div class="status" role="status"></div>
+        <div class="results"></div>
+      </section>
+    </article>
+  </main>
+  <footer>M2 AI · Signal Processing · your files stay in your browser</footer>
+</body>
+</html>
