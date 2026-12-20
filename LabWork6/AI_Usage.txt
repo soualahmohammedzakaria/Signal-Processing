@@ -1,7 +1,19 @@
-- I want you to make the notebook for the lab work number 6 (attached). Make sure to take into consideration the following:
-  * Make it have the same style as the past lab works' notebooks. Make it look human made and not look AI generated.
-  * Put this prompt in the prompts txt file.
-  * Do two notebooks one for part 1 and the other for part 2.
-  * Do what is needed, and add a new experiment/thing/point of view only if it is important.
-  * Make sure to do the code, run it, observe results, then fill the discussion cells.
-  * The professor said to use the following resources: https://www.numerical-tours.com/python/inverse_5_inpainting_sparsity/, https://www.mkowalski.universite-paris-saclay.fr/doc/cours/M2_ATSI/M2_ATSI_TP_Gabor_html/gabor_denoising.html.
+- Explain how inpainting and compressed sensing can be formulated as inverse problems and how sparsity helps recover missing information.
+
+- How does FISTA work for solving L1-regularized inverse problems, and what are the advantages of using warm restarts when varying lambda?
+
+- Explain the differences between soft, hard and empirical Wiener thresholding, and when each method is expected to perform better.
+
+- How can we choose a suitable regularization parameter lambda depending on the noise level, especially when the original signal is unknown?
+
+- Why do we use wavelets for images and STFT for music, and how do their parameters influence the reconstruction quality?
+
+- How do the proportion of missing samples, their distribution and the noise level affect the results of inpainting?
+
+- Explain why compressed sensing can recover a signal with fewer measurements than unknowns and why the minimum norm solution performs poorly.
+
+- How does the number of measurements required for successful reconstruction depend on the sparsity of the signal?
+
+- How do the mean and covariance of a Gaussian sensing matrix affect reconstruction quality and the convergence of FISTA?
+
+- How can we interpret the differences in output SNR between image and audio reconstruction across the different experiments?
