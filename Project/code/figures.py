@@ -123,7 +123,7 @@ def fig_reproduction():
     ours = load("benchmark.csv")
     m = ours.merge(published(), on=["method", "sound", "isdr"])
     fig, axes = plt.subplots(1, 2, figsize=(7, 3), layout="constrained")
-    for method in ["EW", "PEW", "A-SPADE"]:
+    for method in ["EW", "PEW"]:
         s = m[m.method == method]
         axes[0].scatter(s.published, s.dsdr_c, s=12, alpha=0.75, color=COLORS[method], marker=MARKERS[method],
                         linewidths=0, label=method)
